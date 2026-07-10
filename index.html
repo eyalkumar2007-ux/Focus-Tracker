@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Focus Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app">
+<!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
+   <div class="sidebar-header">
+    <h2 id="logoText">
+        🎯 Focus Tracker
+    </h2>
+
+</div>
+    <button onclick="showSection('dashboard')">
+        <i class="fa-solid fa-house"></i> Dashboard
+   </button>
+   
+    <button onclick="showSection('addTask')">
+        <i class="fa-solid fa-plus"></i> Add Task
+    </button>
+    <button onclick="showSection('pending')">
+    <i class="fa-solid fa-list"></i>
+    Pending Tasks
+</button>
+    <button onclick="showSection('completed')">
+        <i class="fa-solid fa-circle-check"></i>  Completed Tasks
+   </button>
+    <button onclick="showSection('notes')">
+        <i class="fa-solid fa-note-sticky"></i> Notes
+    </button>
+    <button onclick="showSection('drawing')"> 
+        <i class="fa-solid fa-paintbrush"></i> Drawing Studio</button>
+    <button onclick="showSection('analytics')">
+        <i class="fa-solid fa-chart-line"></i> Analytics Dashboard
+    </button>
+    <button onclick="showSection('settings')">
+    <i class="fa-solid fa-gear"></i> Settings 
+</button>
+   <div id="sidebarProfile" onclick="showSection('profile')">
+<div id="sidebarAvatar">
+E
+</div>
+<div>
+<h4 id="sidebarName">
+Eyazharasi Kumar
+</h4>
+<p>
+View Profile >
+</p>
+</div>
+</div>
+</div>
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+  
+ <!-- ================= notification================= -->  
+  <div class="notification-container">
+    <button id="notificationBtn" onclick="toggleNotification()">
+        <i class="fa-solid fa-bell"></i>
+        <span id="notificationCount">4</span>
+    </button>
+    <div id="notificationPanel" class="notification-panel">
+        <h3>Notifications</h3>
+        <div id="notificationList"></div>
+    </div>
+</div>
+ <!-- ================= DASHBOARD ================= -->
+ <div id="dashboardSection" class="dashboard-v2">
+<div class="dashboard-grid">
+    <!-- HEADER -->
+    <div class="welcome-card">
+        <div class="welcome-left">
+            <h1 id="welcomeTitle">
+                👋 Welcome Back, Eya
+            </h1>
+            <p id="greetingText">
+                Stay focused and achieve your goals today.
+            </p>
+        </div>
+        <div class="welcome-right">
+            <div class="goal-chip">
+                🎯 Today's Goal
+            </div>
+            <h2 id="goalPercent">
+                0%
+            </h2>
+        </div>
+    </div>
+    
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h4>Total Tasks</h4>
+            <h2 id="totalTasks">
+                0
+            </h2>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h4>Completed</h4>
+            <h2 id="completedTasksCount">
+                0
+            </h2>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <h4>Pending</h4>
+            <h2 id="pendingTasks">
+                0
+            </h2>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h4>Focus Score</h4>
+            <h2 id="focusScore">
+                100
+            </h2>
+        </div>
+    </div>
+    <!-- ROW 1 -->
+    <div class="dashboard-row">
+        <!-- Progress -->
+        <div class="dashboard-panel">
+                        <div class="panel-title">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Progress</span>
+            </div>
+        <div class="progress-layout">
+
+            <div class="progress-circle">
+                <svg width="150" height="150">
+                    <circle
+                    class="circle-bg"
+                    cx="85"
+                    cy="85"
+                    r="65">
+                    </circle>
+                    <circle
+                    id="progressCircle"
+                    class="circle-progress"
+                    cx="85"
+                    cy="85"
+                    r="70">
+                    </circle>
+                </svg>
+                <div class="progress-number">
+                    <span id="progressText">
+                        0%
+                    </span>
+                </div>
+            </div>
+            <div class="progress-insight">
+<h3>Your progress...Keep going 🚀</h3>
+</div>
+    </div>
+        </div>
+        <!-- TODAY TASKS -->
+        <div class="dashboard-panel">
+            <div class="panel-title">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Today's Tasks</span>
+            </div>
+            <ul id="todayTaskList">
+            </ul>
+        </div>
+           <!-- ROW 2 -->
+    <div class="dashboard-row">
+        <!-- MINI CALENDAR -->
+        <div class="dashboard-panel">
+            <div class="panel-title">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Calendar</span>
+            </div>
+            <div id="miniCalendar" class="mini-calendar">
+                <div class="calendar-header">
+                    <span id="calendarMonth">
+                        July 2026
+                    </span>
+                </div>
+                <div class="calendar-days">
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                    <span>Sun</span>
+                </div>
+                <div id="calendarDates"
+                     class="calendar-dates">
+                </div>
+            </div>
+        </div>
+        <div id="calendarTaskPopup" class="calendar-popup"></div>
+        <!-- STREAK -->
+        <div class="dashboard-panel">
+            <div class="panel-title">
+                <span></span>
+            </div>
+            <div class="streak-box">
+                <div class="streak-icon">
+                    🔥
+                </div>
+                <h1 id="streakDays">
+                    0 Days
+                </h1>
+                <p>
+                    Keep your streak alive!
+                </p>
+                <div class="streak-progress">
+                    <div id="streakBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- MOTIVATION -->
+    <div class="dashboard-panel motivation-panel">
+        <div class="panel-title">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Daily Motivation</span>
+        </div>
+        <div class="quote-box">
+            <p id="dailyMotivation">
+                Discipline is choosing between what you want now and what you want most.
+            </p>
+            <span>
+                — Abraham Lincoln
+            </span>
+        </div>
+        <div class="dashboard-row">
+    <div class="live-clock">
+        <h2>
+            <i class="fa-solid fa-clock"></i>
+            Current Time
+        </h2>
+        <h1 id="liveClock">10:45</h1>
+        <p id="liveDate">
+            Monday • July 2026
+        </p>
+    </div>
+   <div class="activity-panel">
+<h2>
+<i class="fa-solid fa-bolt"></i>
+Recent Activity
+</h2>
+<div class="activity-list" id="recentActivityList">
+</div>
+</div>
+</div>
+    </div>
+</div>
+</div>
+    
+</div>
+ <!-- ================= ADD TASK ================= -->
+<div id="addTaskSection">
+<div class="task-container">
+    <h2>Add New Task</h2>
+<div class="add-grid">
+    <div>
+    <label>
+<i class="fa-solid fa-list-check"></i>
+Task Name
+</label>
+        <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter your task">
+    </div>
+    <div>
+        <label class="input-label">
+        <i class="fa-solid fa-calendar-days"></i> Due Date
+        </label>
+        <input
+        type="date"
+        id="taskDate">
+    </div>
+    <div>
+        <label class="input-label"><i class="fa-solid fa-folder"></i>
+          Category
+        </label>
+        <select id="categoryInput">
+            <option value="Learning">📚 Learning</option>
+            <option value="Project">💻 Project</option>
+            <option value="Exam">📝 Exam</option>
+            <option value="Personal">👤 Personal</option>
+        </select>
+    </div>
+    <div>
+        <label class="input-label">
+        <i class="fa-solid fa-bolt"></i> Priority
+        </label>
+        <select id="priorityInput">
+            <option value="High">🔴 High</option>
+            <option value="Medium">🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+        </select>
+    </div>
+    <div class="add-full">
+        <label class="input-label">
+        <i class="fa-solid fa-align-left"></i> Description
+        </label>
+        <textarea
+        id="descriptionInput"
+        placeholder="Write task description..."></textarea>
+    </div>
+     <br> 
+     <br>
+    <div class="add-full">
+        <button
+        type="button"
+        onclick="addTask()">
+        <i class="fa-solid fa-plus"></i>
+  Add Task 
+        </button>
+    </div>
+</div>
+</div>
+</div>
+<!-- ================= PENDING TASKS ================= -->
+<div id="pendingSection" style="display:none;">
+<div class="pending-container">
+    <h2>
+        <i class="fa-solid fa-list-check"></i>
+        Pending Tasks
+    </h2>
+    <p class="pending-subtitle">
+        Manage all your active tasks here.
+    </p>
+    <div class="pending-search">
+        <input
+        type="text"
+        id="pendingSearch"
+        placeholder="Search Pending Tasks..."
+        onkeyup="searchPendingTasks()">
+    </div>
+    <div id="pendingTaskCards"
+         class="pending-task-cards">
+    </div>
+    <p id="noPendingTask">
+     No Pending Tasks Found 
+    </p>
+</div>
+</div>
+<!-- ================= COMPLETED TASKS ================= -->
+<div id="completedSection">
+    <h2>
+        <i class="fa-solid fa-circle-check"></i>
+        Completed Tasks
+        <span id="count">0</span>
+    </h2>
+    <p class="completed-subtitle">
+        Your finished tasks appear here.
+    </p>
+    <ul id="completedList"></ul>
+    <p id="noResult" style="display:none;">
+        No completed tasks yet.
+    </p>
+</div>
+<!-- ================= NOTES ================= -->
+<div id="notesSection">
+<div class="notes-container">
+    <div class="notes-header">
+        <h2>
+            <i class="fa-solid fa-note-sticky"></i>
+            Notes
+        </h2>
+        <button class="create-folder-btn" onclick="createFolder()">
+            <i class="fa-solid fa-folder-plus"></i>
+            Create Folder
+        </button>
+    </div>
+    <div class="notes-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+        type="text"
+        id="noteSearch"
+        placeholder="Search Folder..."
+        onkeyup="searchNotes()">
+    </div>
+    <p id="noFolderFound">
+        No Folder Found
+    </p>
+    <div id="folderList"
+         class="folder-grid">
+    </div>
+</div>
+</div>
+<div id="folderEditor" style="display:none;">
+  
+<div class="editor-container">
+    <button onclick="closeFolder()">
+        ⬅ Back
+    </button>
+    <h2 id="folderTitle"></h2>
+    <div id="saveStatus">
+🟢 All changes saved
+</div>
+
+    <textarea
+        id="folderNotes"
+        placeholder="Write notes here..."
+        rows="12">
+    </textarea>
+    <br><br>
+    <h3>📷 Images</h3>
+<input
+type="file"
+id="imageUpload"
+accept="image/*"
+onchange="saveImage(event)">
+<div id="imageGallery"></div>
+    
+    <hr>
+    
+<div id="stickyBoard">
+<button onclick="addStickyNote()">
+    ➕ Add Sticky Note
+</button>
+<ul id="stickyList"></ul>
+</div>
+</div>
+
+<div id="imageModal">
+    <span onclick="closePreview()">
+        ✖
+    </span>
+    <img id="previewImage">
+</div>
+</div>
+<!-- ================= DRAWING ================= -->
+<div id="drawing" class="section" style="display:none;">
+<h2><i class="fa-solid fa-paintbrush"></i> Drawing Studio</h2>
+<div class="sheet-toolbar">
+    <button onclick="previousSheet()">⬅</button>
+    <span id="sheetName">📄 Sheet 1</span>
+    <button onclick="nextSheet()">➡</button>
+    <button onclick="newSheet()">➕ New Sheet</button>
+    <button onclick="deleteSheet()">🗑 Delete Sheet</button>
+</div>
+<canvas id="board" width="1400" height="700"></canvas>
+<br><br>
+<div class="drawing-controls">
+<div class="tool-group">
+<label>🎨 Color</label>
+<input
+type="color"
+id="penColor"
+value="#000000">
+</div>
+<div class="tool-group">
+<label>✏ Pen Size</label>
+<input
+type="range"
+id="penSize"
+min="1"
+max="20"
+value="3">
+</div>
+<div class="tool-buttons">
+<button onclick="setPen()">
+🖊 Pen
+</button>
+<button onclick="setEraser()">
+🩹 Eraser
+</button>
+<button onclick="clearCanvas()">
+🗑 Clear
+</button>
+
+
+<button onclick="downloadDrawing()">
+📥 Download
+</button>
+</div>
+</div>
+</div>
+<!-- ================= ANALYTICS ================= -->
+<div id="analyticsSection" style="display:none;">
+   
+    <h2> <i class="fa-solid fa-chart-line"></i> Analytics Center</h2>
+    <div class="analytics-card"
+         onclick="showAnalytics('reports')">
+        <i class="fa-solid fa-calendar-days"></i> Monthly Reports
+    </div>
+    <div class="analytics-card"
+         onclick="showAnalytics('progress')">
+        <i class="fa-solid fa-chart-column"></i> Progress Analysis
+    </div>
+    <div class="analytics-card"
+         onclick="showAnalytics('score')">
+        <i class="fa-solid fa-bolt"></i> Productivity Score
+
+
+    </div>
+    <div class="analytics-card"
+         onclick="showAnalytics('achievements')">
+        <i class="fa-solid fa-trophy"></i> Achievements
+    </div>
+</div>
+<div id="reportsSection" style="display:none;">
+<button class="back-btn"
+onclick="showSection('analytics')">
+⬅ Back to Analytics
+</button>
+    <h2>📅 Monthly Reports</h2>
+<div class="report-card"
+         onclick="openReport('June 2026')">
+       
+<select id="reportYear" class="year-select">
+<option value="2026">2026</option>
+<option value="2027">2027</option>
+<option value="2028">2028</option>
+</select>
+    </div>    
+</div>
+<div id="progressSection" style="display:none;">
+    <button class="back-btn"
+onclick="showSection('analytics')">
+⬅ Back to Analytics
+</button>
+<h3>📅 Previous 7 Days</h3>
+<div class="analytics-summary">
+    <div class="summary-card">
+        <h4>Total Tasks</h4>
+        <p id="prevTotal">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Completed</h4>
+        <p id="prevCompleted">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Pending</h4>
+        <p id="prevPending">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Completion</h4>
+        <p id="prevRate">0%</p>
+    </div>
+</div>
+<h3>📅 Current 7 Days</h3>
+<div class="analytics-summary">
+    <div class="summary-card">
+        <h4>Total Tasks</h4>
+        <p id="currentTotal">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Completed</h4>
+        <p id="currentCompleted">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Pending</h4>
+        <p id="currentPending">0</p>
+    </div>
+    <div class="summary-card">
+        <h4>Completion</h4>
+        <p id="currentRate">0%</p>
+    </div>
+</div>
+<h3>📊 Week Comparison</h3>
+<canvas id="comparisonChart"
+width="600"
+height="300"></canvas>
+<h3>🥧 Previous Week Categories</h3>
+<div class="pie-chart-container">
+     
+    <canvas id="previousPieChart"></canvas>
+   
+</div>
+<h3>🥧 Current Week Categories</h3>
+<div class="pie-chart-container">
+    
+    <canvas id="currentPieChart"></canvas>
+    
+</div>
+</div>
+<div id="scoreSection" style="display:none;">
+<button class="back-btn"
+onclick="showSection('analytics')">
+⬅ Back to Analytics
+</button>
+    <h2>⚡ Productivity Score</h2>
+    <div class="score-card">
+        <h1 id="productivityScore">0</h1>
+        <p>Out of 100</p>
+        <h3 id="scoreLevel">-</h3>
+        <p id="scoreMessage"></p>
+    </div>
+    <div class="score-details">
+        <div class="summary-card">
+            <h4>Completion Rate</h4>
+            <p id="completionMarks">0 / 40</p>
+        </div>
+        <div class="summary-card">
+            <h4>Pending Tasks</h4>
+            <p id="pendingMarks">0 / 20</p>
+        </div>
+        <div class="summary-card">
+            <h4>High Priority</h4>
+            <p id="priorityMarks">0 / 20</p>
+        </div>
+        <div class="summary-card">
+            <h4>Consistency</h4>
+            <p id="consistencyMarks">0 / 20</p>
+        </div>
+    </div>
+</div>
+<div id="achievementSection" style="display:none;">
+<button class="back-btn"
+onclick="showSection('analytics')">
+⬅ Back to Analytics
+</button>
+<h2>🏆 Achievements</h2>
+<div id="achievementGrid">
+</div>
+</div>
+<div id="juneReportSection" style="display:none;">
+<button class="back-btn"
+onclick="showSection('analytics')">
+⬅ Back to Analytics
+</button>
+<h2 id="reportTitle">Monthly Report</h2>
+ <div style="margin:15px 0;">
+<label><b>Select Month:</b></label>
+<select id="reportMonth" onchange="loadJuneReport()">
+<option value="0">January</option>
+<option value="1">February</option>
+<option value="2">March</option>
+<option value="3">April</option>
+<option value="4">May</option>
+<option value="5">June</option>
+<option value="6">July</option>
+<option value="7">August</option>
+<option value="8">September</option>
+<option value="9">October</option>
+<option value="10">November</option>
+<option value="11">December</option>
+</select>
+</div>
+<div class="report-grid">
+    <div class="report-box">
+        <h3>Total Tasks</h3>
+        <p id="reportTotalTasks">0</p>
+    </div>
+    <div class="report-box">
+        <h3>Completed</h3>
+        <p id="reportCompletedTasks">0</p>
+    </div>
+    <div class="report-box">
+        <h3>Pending</h3>
+        <p id="reportPendingTasks">0</p>
+    </div>
+    <div class="report-box">
+        <h3>Completion %</h3>
+        <p id="reportCompletionRate">0%</p>
+    </div>
+</div>
+<h2>📋 Task Activity</h2>
+<table id="reportTable">
+<thead>
+<th>Created</th>
+<th>Due</th>
+<th>Completed</th>
+<th>Task</th>
+<th>Category</th>
+<th>Status</th>
+</thead>
+<tbody id="reportTableBody">
+</tbody>
+</table>
+<h2>📈 Monthly Progress Trend</h2>
+<div class="report-graph">
+    <canvas id="monthlyTrendChart"></canvas>
+</div>
+<button onclick="exportReportPDF()">
+📄 Export Report PDF
+</button>
+</div>
+<!-- ================= SETTINGS ================= -->
+<div id="settingsSection" style="display:none;">
+
+<h2><i class="fa-solid fa-gear"></i>  Settings</h2>
+
+<div class="setting-item">
+
+
+
+<hr>
+<div class="setting-item">
+<button onclick="toggleSetting('notificationBox')">
+<i class="fa-solid fa-bell"></i> Notifications ▼
+</button>
+<div id="notificationBox" class="setting-content">
+<label>
+    <input type="checkbox" id="dailyReminder">
+    Daily Reminder
+</label>
+<br><br>
+<label>
+    <input type="checkbox" id="achievementReminder">
+    Achievement Alert
+</label>
+<br><br>
+<label>
+</div>
+</div>
+<hr>
+<div class="setting-item">
+<button onclick="toggleSetting('dataBox')">
+<i class="fa-solid fa-database"></i> Data ▼
+</button>
+<div id="dataBox" class="setting-content">
+<button onclick="exportData()">⬇ Export Data</button>
+<button onclick="clearData()">🗑 Clear Data</button>
+</div>
+</div>
+<hr>
+<div class="setting-item">
+<button onclick="toggleSetting('aboutBox')">
+<i class="fa-solid fa-circle-info"></i> About ▼
+</button>
+<div id="aboutBox" class="setting-content">
+<p>Project Version : 1.0</p>
+<P>Last Updated : July 2026</P>
+<p>Developer : Eyazharasi K</P>
+<p>Department : B.Sc Artificial Intelligence & Data Science</p>
+<P>Made with ❤️ using HTML CSS JavaScript
+</div>
+<div>
+<button class="logout-btn" onclick="logoutUser()">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    Logout
+</button>
+</div>
+</div>
+<button onclick="saveSettings()">
+<i class="fa-solid fa-floppy-disk"></i> Save Settings
+</button>
+</div>
+<br>
+</div>
+<!-- ================= PROFILE ================= -->
+<div id="profileSection" style="display:none;">
+    <h2><i class="fa-solid fa-user"></i> My Profile </h2>
+    <div class="profile-card">
+        <img id="profilePreview"
+         src="https://via.placeholder.com/120"
+         class="profile-pic"
+         onclick="document.getElementById('profileImage').click()">
+        <p class="upload-text">
+📷 Click profile picture to change
+</p>
+        <input
+        type="file"
+        id="profileImage"
+        accept="image/*"
+        style="display:none;"
+        onchange="previewProfileImage(event)">
+        <br><br>
+
+        <br><br>
+        <input type="text"
+        id="profileName"
+        placeholder="Full Name">
+        <input type="email"
+        id="profileEmail"
+        placeholder="Email">
+        <input type="text"
+        id="profileCollege"
+        placeholder="College">
+        <input type="text"
+        id="profileCourse"
+        placeholder="Course">
+        <input type="text"
+        id="profileYear"
+        placeholder="Year">
+        <input
+        type="text"
+        id="profileLocation"
+        placeholder="Location">
+        <input
+type="text"
+id="profileSkills"
+        placeholder="Skills">
+        <input
+type="text"
+id="profileHobby"
+        placeholder="Hobbies">
+        <input
+type="text"
+id="profileGoal"
+        placeholder="Career Goal">
+        <textarea
+        id="profileBio"
+        placeholder="Write about yourself..."></textarea>
+        <br>
+        <button onclick="saveProfile()">
+            💾 Save Profile
+        </button>
+    </div>
+</div>
+</div><!-- main-content -->
+</div><!-- app -->
+   <script type="module" src="cloud.js"></script>
+<script type="module" src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
