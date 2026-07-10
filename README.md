@@ -1,1 +1,3 @@
 # Focus-Tracker
+
+The Focus Tracker used to make the students focus in their task ...
