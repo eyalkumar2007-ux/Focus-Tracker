@@ -38,7 +38,7 @@ The objective of this project is to help students stay organized, improve concen
 
 ## 👩‍💻 Developer
 
-**Eyazharasi**
+**Eyazharasi** 
 
 B.Sc Artificial Intelligence and Data Science
 
